@@ -105,13 +105,18 @@ if [[ "$distro" == "arch" ]]; then
 
 elif [[ "$distro" == "ubuntu" ]]; then
 
-    term="gnome-terminal"
-    terminal="gnome-terminal"
-
     sudo apt update
     sudo apt upgrade -y
 
     sudo apt install -y $packages
+
+	# set up firewall
+    sudo apt install ufw
+	sudo ufw default deny incoming
+	sudo ufw default allow outgoing
+	sudo ufw allow 22/tcp
+	sudo ufw enable
+	sudo ufw status verbose
 
 else
     echo "unknown distro: $distro"
@@ -180,5 +185,13 @@ fi
 # trash folders
 mkdir -p "$HOME/.trashcan"
 sudo mkdir -p /root/.trashcan
+
+
+echo "REMINDERS:"
+echo "  -set up ssh keys and remove password login"
+echo "  -set up docker group"
+echo "  -join sudo group"
+echo "  -add swap file"
+echo "  -set up firewall"
 
 echo "Setup successful!"
