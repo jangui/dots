@@ -1,9 +1,9 @@
 # ~/.ssh/config
 
-Host chose_your_name
-    HostName valid_host_name
-    IdentityFile ~/.ssh/id_rsa_keyname
-    User username
-
-Host *
-  ForwardAgent yes
+# Example Config
+# Host local-host-name
+#   HostName actual-host-name (or ip address)
+#   User username
+#   IdentityFile ~/.ssh/id_rsa_custom
+#   IdentitiesOnly yes (only use key files specified)
+#   ForwardAgent yes/no # forward local ssh keys 
