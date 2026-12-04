@@ -5,6 +5,7 @@
 #   HostName actual-host-name (or ip address)
 #   User username
 #   IdentityFile ~/.ssh/id_rsa_custom
-#   ForwardAgent yes/no # forward local ssh keys 
-#   AddKeysToAgent yes/no
-#   UseKeychain yes/no (must use ssh-add once to work)
+#   IdentitiesOnly yes # only use specified identity file for specified host
+#   AddKeysToAgent yes # pass unlocked keys to ssh-agent
+#   UseKeychain yes # (must use ssh-add once to work. MACOS only)
+#   ForwardAgent yes # forward local ssh keys to server
